@@ -67,3 +67,20 @@ body[data-domain=java] .main{max-width:none;padding-left:clamp(16px,2vw,32px);pa
 .java-quiz-packets{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .java-quiz-packets .active{background:var(--accent);color:white;border-color:var(--accent)}
 @media(max-width:850px){.java-workspace{grid-template-columns:1fr}.java-left{height:auto;max-height:65vh}.java-right{min-height:460px}.java-editor-wrap{height:55vh}}
+
+/* Full-width study mode and reliable editor geometry */
+#revisionMenuToggle{white-space:nowrap;flex-shrink:0}
+#appShell.menu-collapsed{grid-template-columns:minmax(0,1fr)}
+#appShell.menu-collapsed>.side{display:none!important}
+#appShell.menu-collapsed>.main{max-width:none}
+body[data-domain=java] .main{padding:16px 18px 48px}
+body[data-domain=java] .topbar{margin-bottom:14px;padding-bottom:10px}
+.java-workspace{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:12px;align-items:stretch}
+.java-left,.java-right{height:max(720px,calc(100dvh - 180px));min-height:0;max-height:none;box-sizing:border-box}
+.java-left{overflow:auto;padding:24px}
+.java-right{display:flex;flex-direction:column;overflow:hidden}
+.java-editor-header,.java-editor-actions{flex:0 0 auto}
+.java-editor-wrap{flex:1 1 0;display:grid;grid-template-columns:52px minmax(0,1fr);height:auto;min-height:0;overflow:hidden}
+.java-editor-wrap .java-editor{display:block;width:100%;height:100%;min-height:0!important;max-height:none;margin:0!important;padding:16px!important;border:0!important;resize:none;overflow:scroll;white-space:pre!important;overflow-wrap:normal!important;word-break:normal!important;font:14px/22px var(--mono)!important;tab-size:4;caret-color:#fff;box-sizing:border-box}
+.java-line-numbers{height:100%;min-height:0;overflow:hidden;padding:16px 10px 40px 0;box-sizing:border-box;font:14px/22px var(--mono);white-space:pre;pointer-events:none}
+@media(max-width:850px){.java-workspace{grid-template-columns:1fr}.java-left{height:auto;max-height:70dvh}.java-right{height:max(560px,80dvh)}#revisionMenuToggle{font-size:12px;padding:7px 9px}}
