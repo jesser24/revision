@@ -104,3 +104,17 @@ body[data-domain=java] .topbar{margin-bottom:14px;padding-bottom:10px}
 #appShell.menu-collapsed>#revisionCollapsedRail{display:flex;flex-direction:column;align-items:center;padding:16px 0;position:sticky;top:0;height:100dvh;background:var(--nav);border-right:1px solid var(--nav-line);align-self:start}
 @media(max-width:850px){.revision-side-header{margin-bottom:8px}#appShell.menu-collapsed{display:grid;grid-template-columns:44px minmax(0,1fr)}#appShell.menu-collapsed>#revisionCollapsedRail{padding-top:10px}#appShell.menu-collapsed>.main{min-width:0;padding-left:10px;padding-right:10px}}
 @media print{#revisionCollapsedRail,.revision-side-header{display:none!important}}
+
+/* Detailed exam statement, class diagrams and mathematical reference */
+.java-ex-part{border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r-m);padding:14px 16px;margin:12px 0;background:#fff}
+.java-ex-part h4{margin:0 0 7px;font-size:15px;color:var(--accent-d);font-weight:720}
+.java-ex-part p{margin:0;color:var(--ink-2);line-height:1.75;overflow-wrap:anywhere}
+.java-formulas{margin:18px 0;padding:14px 16px;border:1px solid var(--accent-line);border-radius:var(--r-m);background:var(--accent-soft)}
+.java-formulas h3{margin:0 0 9px;color:var(--accent-d)}
+.java-formulas>div{background:white;border:1px solid var(--line);padding:10px 12px;border-radius:6px;margin:6px 0;font:13px/1.7 var(--mono);color:var(--ink)}
+.java-uml{border:1px solid var(--line);border-radius:var(--r-m);margin:18px 0;padding:13px;background:#fff}
+.java-uml summary{font-weight:700;cursor:pointer;color:var(--ink)}
+.java-uml-scroll{width:100%;overflow:auto;max-height:520px;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:8px;background:#f8fafc;margin-top:8px}
+.java-uml-scroll svg{display:block;max-width:none!important;flex-shrink:0}
+.java-uml-relations{font-size:12px;color:var(--muted);padding:9px 0 0;overflow-wrap:anywhere}
+.java-uml-relations div{padding:3px 0}
