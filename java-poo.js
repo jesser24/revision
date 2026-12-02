@@ -9,6 +9,7 @@ const key="revision_java_poo_v1";
 let progress={code:{},results:{},quiz:{},completed:{}},storeOK=true;
 try{const p=JSON.parse(localStorage.getItem(key)||"null");if(p&&typeof p==="object")progress={...progress,...p};}catch(e){storeOK=false;}
 function save(){try{localStorage.setItem(key,JSON.stringify(progress));}catch(e){storeOK=false;}}
+let quizPacket=0;
 let area="home",current=0,mode="info",hintIndex=0,checks=null;
 const view=$("view"),sidebar=$("side");
 const exId=i=>"exam"+D.exercises[i].exam+"-exercise"+(i%5+1);
@@ -77,25 +78,26 @@ function exercise(){
   const e=D.exercises[current],id=exId(current),saved=progress.code[id]??e.starter;
   const head='<div class="eyebrow">Examen '+e.exam+' · Exercice '+exNum(current)+' sur 5</div><h1>'+esc(e.title)+'</h1>'+exNav();
   if(mode==="info"){
-    render(head+'<div class="panel java-info"><span class="java-chip">ⓘ Informations</span><h2>Avant de commencer</h2><p>'+esc(e.intro)+'</p><p><strong>Ce que tu vas pratiquer :</strong></p><ul>'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul><div class="info"><strong>Fonctionnement :</strong> passe à l’énoncé, écris ton code dans l’éditeur, utilise les indices si besoin, puis clique sur « Vérifier ». Les contrôles sont des indices de structure Java et ne remplacent pas une compilation.</div><div class="actions"><button class="btn primary" id="javaNext">Suivant : ouvrir l’énoncé →</button><button class="btn" id="javaBack">Retour aux examens</button></div></div>');
+    render(head+'<div class="panel java-info"><span class="java-chip">ⓘ Informations</span><h2>Avant de commencer</h2><p class="java-context">'+esc(e.context||e.intro)+'</p><div class="info"><strong>Fonctionnement :</strong> passe à l’énoncé, écris ton code dans l’éditeur, utilise les indices si besoin, puis clique sur « Vérifier ». Les contrôles sont des indices de structure Java et ne remplacent pas une compilation.</div><div class="actions"><button class="btn primary" id="javaNext">Suivant : ouvrir l’énoncé →</button><button class="btn" id="javaBack">Retour aux examens</button></div></div>');
     $("javaNext").onclick=()=>{mode="statement";exercise();};
     $("javaBack").onclick=()=>examPage(e.exam);
   }else{
     const rows=e.expected.map(([test,output])=>'<tr><td>'+esc(test)+'</td><td><code>'+esc(output)+'</code></td></tr>').join("");
-    render(head+'<div class="java-workspace"><section class="java-left" aria-label="Énoncé de l’exercice"><span class="java-chip">Énoncé</span><h2>'+esc(e.title)+'</h2><p>'+esc(e.intro)+'</p><h3>Consignes</h3><ol>'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><h3>Tableau des réponses attendues</h3><div class="tablewrap"><table class="java-results"><thead><tr><th>Scénario</th><th>Résultat attendu</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="mini">Ces valeurs correspondent à des scénarios de référence. Le bouton Vérifier inspecte la structure du code localement, sans exécuter ces scénarios.</p></section><section class="java-right" aria-label="Éditeur Java"><div class="java-editor-header"><span>● Main.java</span><span>Java · code sauvegardé</span></div><textarea class="java-editor" id="javaCode" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Écrire le code Java">'+esc(saved)+'</textarea></section></div><div class="actions"><button class="btn" id="javaInfoBack">← Informations</button><button class="btn" id="javaHint">💡 Indice</button><button class="btn primary" id="javaCheck">✓ Vérifier</button><button class="btn" id="javaReset">Réinitialiser mon code</button></div><div id="javaHintBox"></div><div id="javaCheckBox"></div><details class="java-solution" id="javaSolution"><summary>Afficher le code corrigé complet (à consulter après l’essai)</summary><p class="mini">Une solution de référence possible. D’autres implémentations correctes existent.</p><pre><code>'+esc(e.solution)+'</code></pre><div class="actions"><button class="btn" id="javaCopySolution">Copier la correction</button></div></details><div class="actions"><button class="btn" id="javaPrevious">← Exercice précédent</button><button class="btn primary" id="javaFollowing">Exercice suivant →</button><button class="btn" id="javaExamBack">Revenir à l’examen '+e.exam+'</button></div>');
+    render(head+'<div class="java-workspace"><section class="java-left" aria-label="Énoncé de l’exercice"><span class="java-chip">Énoncé</span><h2>'+esc(e.title)+'</h2><p>'+esc(e.intro)+'</p><h3>Consignes</h3><ol>'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ol><h3>Tableau des réponses attendues</h3><div class="tablewrap"><table class="java-results"><thead><tr><th>Scénario</th><th>Résultat attendu</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="mini">Ces valeurs correspondent à des scénarios de référence. Le bouton Vérifier inspecte la structure du code localement, sans exécuter ces scénarios.</p></section><section class="java-right" aria-label="Éditeur Java"><div class="java-editor-header"><span>● Main.java</span><span>Java · code sauvegardé</span></div><div class="java-editor-wrap"><div class="java-line-numbers" id="javaLines" aria-hidden="true">1</div><textarea class="java-editor" id="javaCode" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Écrire le code Java">'+esc(saved)+'</textarea></div><div class="java-editor-actions"><button class="btn primary" id="javaCheck">✓ Vérifier</button><button class="btn" id="javaHint">Indice</button><button class="btn" id="javaReset">Réinitialiser</button></div></section></div><div class="actions"><button class="btn" id="javaInfoBack">← Informations</button></div><div id="javaHintBox"></div><div id="javaCheckBox"></div><details class="java-solution" id="javaSolution"><summary>Afficher le code corrigé complet (à consulter après l’essai)</summary><p class="mini">Une solution de référence possible. D’autres implémentations correctes existent.</p><pre><code>'+esc(e.solution)+'</code></pre><div class="actions"><button class="btn" id="javaCopySolution">Copier la correction</button></div></details><div class="actions"><button class="btn" id="javaPrevious">← Exercice précédent</button><button class="btn primary" id="javaFollowing">Exercice suivant →</button><button class="btn" id="javaExamBack">Revenir à l’examen '+e.exam+'</button></div>');
     const editor=$("javaCode");
+    const lines=$("javaLines");const syncLines=()=>{lines.textContent=Array.from({length:editor.value.split("\n").length},(_,i)=>i+1).join("\n");lines.scrollTop=editor.scrollTop;};syncLines();editor.addEventListener("input",syncLines);editor.addEventListener("scroll",()=>{lines.scrollTop=editor.scrollTop;});
     editor.addEventListener("input",()=>{progress.code[id]=editor.value;save();}); // never rerender on typing: cursor position remains stable
     editor.addEventListener("keydown",ev=>{
       if(ev.key!=="Tab")return;
       ev.preventDefault();
       const start=editor.selectionStart,end=editor.selectionEnd;
-      editor.setRangeText("    ",start,end,"end");
+      editor.setRangeText("    ",start,end,"end");syncLines();
       progress.code[id]=editor.value;save();
     });
     $("javaInfoBack").onclick=()=>{mode="info";exercise();};
     $("javaHint").onclick=()=>{hintIndex=Math.min(e.hints.length,hintIndex+1);$("javaHintBox").innerHTML='<div class="java-hint"><strong>Indice '+hintIndex+'/'+e.hints.length+'</strong><p>'+esc(e.hints[hintIndex-1])+'</p>'+(hintIndex<e.hints.length?'<span class="mini">Clique encore sur Indice pour le suivant.</span>':'')+'</div>';};
     $("javaCheck").onclick=()=>checkCurrent();
-    $("javaReset").onclick=()=>{if(confirm("Effacer le code écrit pour cet exercice ?")){editor.value=e.starter;progress.code[id]=e.starter;delete progress.completed[id];delete progress.results[id];save();$("javaCheckBox").innerHTML="";nav();}};
+    $("javaReset").onclick=()=>{if(confirm("Effacer le code écrit pour cet exercice ?")){editor.value=e.starter;syncLines();progress.code[id]=e.starter;delete progress.completed[id];delete progress.results[id];save();$("javaCheckBox").innerHTML="";nav();}};
     $("javaPrevious").onclick=()=>current%5===0?examPage(e.exam):openExercise(current-1);
     $("javaFollowing").onclick=()=>current%5===4?examPage(e.exam):openExercise(current+1);
     $("javaExamBack").onclick=()=>examPage(e.exam);
@@ -146,11 +148,12 @@ function showFeedback(report,focus){
 }
 function quiz(){
   area="quiz";
-  render('<div class="eyebrow">Questionnaire</div><h1>Questions de cours Java</h1><p class="muted">Choisis une réponse pour obtenir une correction immédiate et comprendre la notion.</p><div class="java-stat" id="quizStats"></div>'+D.quiz.map(([q,options],i)=>'<div class="java-quiz-question"><span class="java-chip">Question '+(i+1)+'</span><h3>'+esc(q)+'</h3>'+options.map((opt,j)=>'<label><input type="radio" name="javaQuiz'+i+'" data-jq="'+i+'" value="'+j+'" '+(String(progress.quiz[i])===String(j)?"checked":"")+'> '+esc(opt)+'</label>').join("")+'<div id="jqResult'+i+'" class="java-quiz-feedback"></div></div>').join("")+'<div class="actions"><button class="btn" id="quizReset">Recommencer les questions</button></div>');
+  render('<div class="eyebrow">Questionnaire</div><h1>Questions de cours Java</h1><p class="muted">Choisis une réponse pour obtenir une correction immédiate et comprendre la notion.</p><div class="java-quiz-packets">'+Array.from({length:Math.ceil(D.quiz.length/20)},(_,i)=>'<button class="btn '+(i===quizPacket?'active':'')+'" data-quiz-packet="'+i+'">Série '+(i+1)+' · 20 questions</button>').join("")+'</div><div class="java-stat" id="quizStats"></div>'+D.quiz.map(([q,options],i)=>Math.floor(i/20)!==quizPacket?"":'<div class="java-quiz-question"><span class="java-chip">Question '+(i+1)+'</span><h3>'+esc(q)+'</h3>'+options.map((opt,j)=>'<label><input type="radio" name="javaQuiz'+i+'" data-jq="'+i+'" value="'+j+'" '+(String(progress.quiz[i])===String(j)?"checked":"")+'> '+esc(opt)+'</label>').join("")+'<div id="jqResult'+i+'" class="java-quiz-feedback"></div></div>').join("")+'<div class="actions"><button class="btn" id="quizReset">Recommencer les questions</button></div>');
   document.querySelectorAll("[data-jq]").forEach(r=>r.onchange=()=>{progress.quiz[r.dataset.jq]=+r.value;save();quizResult(+r.dataset.jq);quizSummary();});
-  for(let i=0;i<D.quiz.length;i++)quizResult(i);
+  document.querySelectorAll("[data-quiz-packet]").forEach(b=>b.onclick=()=>{quizPacket=+b.dataset.quizPacket;quiz();});
+  for(let i=quizPacket*20;i<Math.min(D.quiz.length,(quizPacket+1)*20);i++)quizResult(i);
   quizSummary();
-  $("quizReset").onclick=()=>{if(confirm("Réinitialiser les réponses au QCM ?")){progress.quiz={};save();quiz();}};
+  $("quizReset").onclick=()=>{if(confirm("Réinitialiser les réponses au QCM ?")){for(const i of Object.keys(progress.quiz))if(Math.floor(+i/20)===quizPacket)delete progress.quiz[i];save();quiz();}};
 }
 function quizResult(i){
   if(!Object.prototype.hasOwnProperty.call(progress.quiz,i))return;
@@ -160,8 +163,8 @@ function quizResult(i){
   el.textContent=(correct?"✓ Bonne réponse. ":"✕ Réponse attendue : "+options[answer]+". ")+explain;
 }
 function quizSummary(){
-  const answered=Object.keys(progress.quiz).length,good=Object.entries(progress.quiz).filter(([i,a])=>D.quiz[+i]&&D.quiz[+i][2]===a).length;
-  $("quizStats").innerHTML="<strong>"+good+" / "+D.quiz.length+"</strong><span>Bonnes réponses · "+answered+" questions abordées</span>";
+  const entries=Object.entries(progress.quiz).filter(([i])=>Math.floor(+i/20)===quizPacket);const answered=entries.length,good=entries.filter(([i,a])=>D.quiz[+i]&&D.quiz[+i][2]===a).length;
+  $("quizStats").innerHTML="<strong>"+good+" / "+Math.min(20,D.quiz.length-quizPacket*20)+"</strong><span>Bonnes réponses · "+answered+" questions abordées</span>";
 }
 function stats(){
   area="progress";
