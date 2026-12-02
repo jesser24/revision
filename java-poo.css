@@ -1,0 +1,50 @@
+
+/* Module Java POO : styles strictement limites a la nouvelle section */
+.brand-pair #javaTab{grid-column:1/-1;justify-content:center}
+body[data-domain="java"]{--accent:#7c3aed;--accent-d:#5b21b6;--accent-soft:#f3e8ff;--accent-line:#d8b4fe}
+body[data-domain="java"] .navbtn.active::before{background:#a78bfa}
+body[data-domain="java"] .main{max-width:1600px}
+.java-hero{background:linear-gradient(135deg,#171124,#32205b);color:white;padding:32px;border-radius:20px;margin-bottom:24px}
+.java-hero h1{color:white;margin:8px 0}.java-hero p{color:#dfd7f0;max-width:72ch}
+.java-statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.java-stat{border:1px solid var(--line);border-radius:14px;background:white;padding:18px}
+.java-stat strong{font-size:28px;display:block}
+.java-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.java-tile{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:left;width:100%;transition:border-color .15s,transform .15s}
+.java-tile:hover{border-color:var(--accent);transform:translateY(-2px)}
+.java-tile h3{margin:4px 0}.java-tile p{color:var(--muted)}
+.java-chip{display:inline-flex;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent-d);font-size:12px;font-weight:650}
+.java-course pre,.java-solution pre{overflow:auto;background:#111827;color:#e5e7eb;padding:19px;border-radius:12px;font:13px/1.65 var(--mono);white-space:pre}
+.java-course details{border:1px solid var(--line);background:#fff;margin:12px 0;border-radius:14px;padding:17px 20px}
+.java-course summary{font-weight:700;cursor:pointer}
+.java-course details p{color:var(--muted)}
+.java-exams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.java-exam-card{padding:22px;border:1px solid var(--line);background:#fff;border-radius:15px}
+.java-exam-card h3{margin:7px 0}
+.java-exam-nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 20px}
+.java-exam-nav button{min-width:42px}
+.java-exam-nav .selected{background:var(--accent);color:white;border-color:var(--accent)}
+.java-info{max-width:860px;margin:20px auto;padding:32px}
+.java-info ul{margin:15px 0 25px}
+.java-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;min-height:510px}
+.java-left,.java-right{border-radius:15px;border:1px solid var(--line);overflow:hidden;background:white}
+.java-left{padding:24px;max-height:72vh;overflow-y:auto;scrollbar-width:thin}
+.java-left h2{margin-top:5px}
+.java-right{display:flex;flex-direction:column;background:#111827;border-color:#374151;color:#e5e7eb;min-width:0}
+.java-editor-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:#1f2937;font:12px var(--mono)}
+.java-editor{resize:vertical;min-height:430px;flex:1;background:#111827!important;color:#e5e7eb!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px!important;outline:none!important;line-height:1.55;font:13px/1.55 var(--mono)!important;tab-size:4;white-space:pre;overflow:auto}
+.java-left ul{padding-left:22px}
+.java-left li{margin:8px 0}
+.java-results{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.java-feedback{border:1px solid var(--line);padding:17px;border-radius:12px;background:white;margin:18px 0}
+.java-feedback .passed{color:#17784c}.java-feedback .failed{color:#b3222d}
+.java-hint{background:#fffaf0;border:1px solid #f1d59d;border-radius:12px;padding:13px 17px;margin-top:12px}
+.java-solution{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}
+.java-solution summary{cursor:pointer;font-weight:700}
+.java-quiz-question{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin:15px 0}
+.java-quiz-question label{display:block;padding:9px 10px;margin:5px 0;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.java-quiz-question label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.java-quiz-feedback{padding:12px 0;font-size:13px}
+.java-quiz-feedback.good{color:var(--ok)}.java-quiz-feedback.bad{color:var(--bad)}
+@media(max-width:1100px){.java-exams{grid-template-columns:1fr}.java-workspace{grid-template-columns:1fr}.java-left{max-height:440px}.java-right .java-editor{min-height:350px}}
+@media(max-width:650px){.java-grid,.java-statgrid{grid-template-columns:1fr}.java-info{padding:20px}.java-left{padding:18px}}
