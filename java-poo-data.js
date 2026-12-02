@@ -155,5 +155,931 @@ const quiz=[
 ];
 exercises.forEach((e,i)=>e.context=["Une boutique en ligne souhaite gérer ses produits. Chaque article possède un nom et un prix. Lors des soldes, le vendeur applique un pourcentage de remise : le prix enregistré doit être mis à jour. Le client peut ensuite consulter le nouveau prix.","Une entreprise gère les salaires de ses employés. Les responsables touchent un salaire de base et une prime. Le service RH doit pouvoir consulter le salaire total sans dupliquer la logique commune aux employés.","Un logiciel de dessin manipule des rectangles et des cercles. Chaque forme sait calculer sa propre aire. Lorsque plusieurs formes sont sélectionnées, le logiciel calcule leur surface totale sans connaître leur type concret.","Une banque veut gérer les comptes de ses clients. Lors d'un dépôt, le solde augmente ; lors d'un retrait, il diminue. Un transfert déplace de l'argent entre deux comptes existants. Si le solde est insuffisant, l'opération est refusée.","Une bibliothèque enregistre des livres et des magazines. Les lecteurs peuvent emprunter les livres puis les rendre. Un livre déjà emprunté ne peut pas être emprunté une deuxième fois. Le bibliothécaire souhaite connaître le nombre de documents et les emprunts en cours.","Un simulateur de conduite gère la vitesse d'un véhicule. Lorsque le conducteur accélère, la vitesse augmente. Lorsqu'il freine, elle diminue sans jamais passer sous zéro.","Un magasin suit ses stocks par référence. À la réception d'un article, il est ajouté à l'inventaire. Le responsable recherche ensuite les quantités disponibles. Une référence inconnue ou dupliquée doit être signalée.","Une application doit prévenir ses utilisateurs par SMS et par e-mail. Chaque canal formate le message à sa manière. Une même opération doit permettre d'envoyer le message à plusieurs canaux.","Un cabinet médical organise ses rendez-vous. Deux rendez-vous peuvent se suivre mais ne doivent pas se chevaucher. Lorsqu'un créneau est proposé, le planning vérifie sa disponibilité avant de l'enregistrer.","Un site marchand calcule les factures à partir de lignes de commande. Chaque ligne représente un article et une quantité. Le client peut bénéficier d'une remise sur le montant total.","Une station météo reçoit des mesures successives. Les valeurs aberrantes sont refusées. À tout moment, l'opérateur peut demander la moyenne des mesures enregistrées ; aucune moyenne ne peut être calculée si la liste est vide.","Une université tient un annuaire des étudiants et des enseignants. Chaque personne a un rôle différent. Le secrétariat souhaite enregistrer tous les membres dans une collection commune et compter les étudiants.","Un zoo gère plusieurs espèces d'animaux. Chaque espèce produit un cri particulier et peut être nourrie. Le soigneur veut consulter les cris de tous les animaux sans traiter chaque espèce séparément.","Un hôtel reçoit des demandes de réservation. Une chambre disponible peut être réservée, puis libérée lors d'une annulation. Une nouvelle réservation d'une chambre occupée ou inconnue doit être refusée.","Une équipe utilise un tableau de tâches. Chaque tâche possède une priorité et peut être terminée. Lorsqu'un membre demande la prochaine tâche, le programme choisit la tâche non terminée de priorité maximale."][i]);
 quiz.push(...[["Quel est le type de retour d'un constructeur ?",["void","Le type de la classe","Aucun type de retour"],2,"Un constructeur ne déclare aucun type de retour."],["Que désigne this ?",["L'objet courant","La classe mère","Une variable statique"],0,"this désigne l'instance courante."],["Quelle instruction instancie une classe User ?",["User()","new User()","class User"],1,"new crée une instance."],["Un setter doit-il toujours accepter toutes les valeurs ?",["Oui","Non, il peut valider","Seulement les String"],1,"Il peut protéger les invariants de l'objet."],["Quel est le premier indice d'une ArrayList ?",["0","1","-1"],0,"Les indices commencent à zéro."],["Quelle méthode ajoute un élément à une liste ?",["put()","add()","push()"],1,"List.add ajoute un élément."],["Que retourne list.get(0) ?",["La taille","Le premier élément","Le dernier élément"],1,"get accède à un indice."],["Quelle méthode vérifie une liste vide ?",["empty()","isEmpty()","size(0)"],1,"isEmpty renvoie un boolean."],["Que signifie static pour une méthode ?",["Elle appartient à la classe","Elle est privée","Elle ne retourne rien"],0,"Une méthode statique appartient à la classe."],["Peut-on instancier une classe abstraite ?",["Oui","Non","Uniquement avec static"],1,"Il faut instancier une sous-classe concrète."],["Une classe Java peut étendre combien de classes directement ?",["Une","Deux","Autant que nécessaire"],0,"Java utilise l'héritage simple de classes."],["Une classe peut implémenter plusieurs interfaces ?",["Oui","Non","Seulement si abstraite"],0,"Plusieurs interfaces peuvent être implémentées."],["Que signifie void ?",["Retourne null","Ne retourne aucune valeur","Retourne zéro"],1,"void indique l'absence de valeur retournée."],["Quel mot-clé lance une exception ?",["throws","throw","catch"],1,"throw lance une instance d'exception."],["Quel bloc intercepte une exception ?",["try","catch","finally"],1,"catch traite une exception compatible."],["Que fait finally normalement ?",["S'exécute après try/catch","S'exécute avant try","Déclare une exception"],0,"finally s'exécute normalement après try/catch."],["Que vaut 7 / 2 avec deux int ?",["3","3.5","4"],0,"La division entière tronque."],["Que vaut 7 / 2.0 ?",["3","3.5","4"],1,"La division flottante conserve les décimales."],["Quel type convient à une liste de décimaux ?",["List<double>","List<Double>","List<decimal>"],1,"Les génériques nécessitent des types référence."],["Quel opérateur teste le type réel d'un objet ?",["typeof","instanceof","extends"],1,"instanceof teste la compatibilité de type."],["Que signifie final sur une variable ?",["Elle ne peut plus être réaffectée","Elle est publique","Elle est toujours statique"],0,"final interdit une nouvelle affectation."],["Une méthode final peut-elle être redéfinie ?",["Oui","Non","Seulement avec super"],1,"final interdit la redéfinition."],["Que signifie surcharge de méthode ?",["Même nom, paramètres différents","Même signature dans une sous-classe","Une méthode trop longue"],0,"La surcharge distingue les signatures par leurs paramètres."],["Que signifie redéfinition ?",["Modifier le comportement d'une méthode héritée","Changer un attribut privé","Créer un constructeur"],0,"La redéfinition fournit une implémentation dans la sous-classe."],["Quelle syntaxe est valide pour une boucle for-each ?",["for (String s : names)","for (String : names)","for (names : String s)"],0,"Il faut un type, une variable et la collection."],["Que vaut new ArrayList<String>().size() ?",["0","1","null"],0,"Une nouvelle liste est vide."],["Que se passe-t-il avec get(0) sur une liste vide ?",["Retourne null","Exception d'indice","Retourne zéro"],1,"L'indice 0 n'existe pas."],["Quelle méthode retire tous les éléments d'une liste ?",["delete()","clear()","removeAll() sans argument"],1,"clear vide la liste."],["Quelle méthode teste la présence d'un élément ?",["contains()","has()","find()"],0,"contains utilise l'égalité des éléments."],["Quel est le résultat de \"abc\".length() ?",["2","3","4"],1,"La chaîne comporte trois caractères."],["Que signifie null pour une référence ?",["Aucun objet référencé","Un objet vide","Un nombre zéro"],0,"null ne désigne aucun objet."],["Appeler une méthode d'instance sur null provoque généralement…",["NullPointerException","IOException","Aucune erreur"],0,"Il n'existe pas d'objet sur lequel appeler la méthode."],["Quel modificateur rend un membre accessible partout ?",["private","public","final"],1,"public permet l'accès depuis les autres classes accessibles."],["Une sous-classe peut-elle accéder directement à un attribut private du parent ?",["Oui","Non","Seulement avec this"],1,"Il faut passer par une méthode accessible du parent."],["Quel mot-clé appelle une méthode de la classe mère ?",["this","super","parent"],1,"super.method() appelle l'implémentation parent."],["Quel est le rôle de toString() ?",["Représenter un objet sous forme de texte","Créer un objet","Comparer des objets"],0,"toString fournit une représentation textuelle."],["Une interface peut-elle servir de type de référence ?",["Oui","Non","Seulement dans une liste"],0,"Une référence d'interface peut viser une instance qui l'implémente."],["Animal a = new Dog(); a.sound() appelle quelle version si Dog la redéfinit ?",["Animal","Dog","Aucune"],1,"Le dispatch dynamique choisit Dog."],["Quel est le rôle d'un import ?",["Rendre un nom de type accessible sans qualification complète","Créer une classe","Exécuter une méthode"],0,"import facilite l'utilisation de types d'autres packages."],["Quel package contient ArrayList ?",["java.io","java.util","java.lang"],1,"ArrayList appartient à java.util."],["Une exception IllegalArgumentException indique généralement…",["Un argument invalide","Un fichier manquant","Une liste toujours vide"],0,"Elle signale un argument non acceptable."],["Une exception IllegalStateException indique généralement…",["Un état incompatible avec l'opération","Une erreur de syntaxe","Un import manquant"],0,"L'état courant ne permet pas l'opération."],["Que fait return dans une méthode ?",["Termine la méthode et peut retourner une valeur","Redémarre la boucle","Crée un objet"],0,"return termine l'exécution de la méthode."],["Quel type renvoie une méthode isAvailable() typique ?",["String","boolean","void"],1,"Une méthode prédicat renvoie généralement boolean."],["Quel choix respecte l'encapsulation ?",["Attribut public modifié partout","Attribut private et méthode de modification contrôlée","Toutes les variables static"],1,"L'encapsulation contrôle l'accès à l'état."],["Quelle relation UML correspond à extends ?",["Généralisation","Réalisation","Dépendance uniquement"],0,"L'héritage est une généralisation."],["Quelle relation UML correspond à implements ?",["Composition","Réalisation","Généralisation de classe"],1,"Une classe réalise une interface."],["Dans une composition forte, le tout possède…",["Des parties liées à son cycle de vie","Une classe mère","Uniquement des méthodes statiques"],0,"La composition représente une relation tout-partie forte."]]);
+const exerciseSpecs=[
+  {
+    "parts": [
+      [
+        "Classe Product et attributs",
+        "Déclarer les attributs privés name : String et price : double."
+      ],
+      [
+        "Constructeur",
+        "Créer Product(String name, double price) pour initialiser les deux attributs."
+      ],
+      [
+        "Accesseurs et modification",
+        "Implémenter String getName(), double getPrice() et void setPrice(double price). Refuser un prix négatif dans le setter."
+      ],
+      [
+        "Remise",
+        "Implémenter void applyDiscount(int percentage). Modifier le prix de l’objet et refuser un pourcentage hors de [0, 100] avec IllegalArgumentException."
+      ]
+    ],
+    "formulas": [
+      "Prix après remise = prix initial × (1 − pourcentage / 100)"
+    ],
+    "classes": [
+      [
+        "Product",
+        [
+          "- name : String",
+          "- price : double"
+        ],
+        [
+          "+ Product(name : String, price : double)",
+          "+ getName() : String",
+          "+ getPrice() : double",
+          "+ setPrice(price : double) : void",
+          "+ applyDiscount(percentage : int) : void"
+        ]
+      ]
+    ],
+    "rels": []
+  },
+  {
+    "parts": [
+      [
+        "Classe Employee",
+        "Déclarer name : String et salary : double en private. Créer le constructeur Employee(String name, double salary), getName() et getSalary()."
+      ],
+      [
+        "Classe Manager",
+        "Faire hériter Manager de Employee. Ajouter bonus : double privé et le constructeur Manager(String name, double salary, double bonus). Initialiser la partie héritée avec super."
+      ],
+      [
+        "Redéfinition du salaire",
+        "Redéfinir double getSalary() pour renvoyer le salaire de base augmenté de la prime."
+      ],
+      [
+        "Affichage",
+        "Redéfinir String toString() pour obtenir « nom : salaire total », par exemple Bob : 3500.0."
+      ]
+    ],
+    "formulas": [
+      "Salaire total = salaire de base + bonus"
+    ],
+    "classes": [
+      [
+        "Employee",
+        [
+          "- name : String",
+          "- salary : double"
+        ],
+        [
+          "+ Employee(name : String, salary : double)",
+          "+ getName() : String",
+          "+ getSalary() : double"
+        ]
+      ],
+      [
+        "Manager",
+        [
+          "- bonus : double"
+        ],
+        [
+          "+ Manager(name : String, salary : double, bonus : double)",
+          "+ getSalary() : double",
+          "+ toString() : String"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Manager",
+        "Employee",
+        "inherit"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Interface Shape",
+        "Définir l’interface Shape avec double getArea() et String getName()."
+      ],
+      [
+        "Classe Rectangle",
+        "Implémenter Shape. Déclarer width et height (double, private). Créer Rectangle(double width, double height), getArea() et getName() qui renvoie \"Rectangle\"."
+      ],
+      [
+        "Classe Circle",
+        "Implémenter Shape. Déclarer radius (double, private). Créer Circle(double radius), getArea() et getName() qui renvoie \"Circle\"."
+      ],
+      [
+        "Classe Main : polymorphisme",
+        "Créer public static double totalArea(Shape[] shapes). Parcourir le tableau et additionner les aires, sans distinguer le type concret de chaque forme."
+      ]
+    ],
+    "formulas": [
+      "Aire du rectangle = width × height",
+      "Aire du cercle = π × radius² (utiliser Math.PI)",
+      "Aire totale = somme des aires de toutes les formes"
+    ],
+    "classes": [
+      [
+        "«interface» Shape",
+        [],
+        [
+          "+ getArea() : double",
+          "+ getName() : String"
+        ]
+      ],
+      [
+        "Rectangle",
+        [
+          "- width : double",
+          "- height : double"
+        ],
+        [
+          "+ Rectangle(width : double, height : double)",
+          "+ getArea() : double",
+          "+ getName() : String"
+        ]
+      ],
+      [
+        "Circle",
+        [
+          "- radius : double"
+        ],
+        [
+          "+ Circle(radius : double)",
+          "+ getArea() : double",
+          "+ getName() : String"
+        ]
+      ],
+      [
+        "Main",
+        [],
+        [
+          "+ totalArea(shapes : Shape[]) : double {static}"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Rectangle",
+        "«interface» Shape",
+        "realize"
+      ],
+      [
+        "Circle",
+        "«interface» Shape",
+        "realize"
+      ],
+      [
+        "Main",
+        "«interface» Shape",
+        "depend"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe BankAccount",
+        "Déclarer id : int, owner : String et balance : double privés. Créer le constructeur et les getters getId(), getOwner() et getBalance()."
+      ],
+      [
+        "Dépôt et retrait",
+        "Créer void deposit(double amount) et void withdraw(double amount). Refuser un montant non positif (\"Montant invalide\") et un retrait dépassant le solde (\"Solde insuffisant\")."
+      ],
+      [
+        "Classe Bank",
+        "Déclarer une ArrayList<BankAccount> privée. Implémenter addAccount(BankAccount account) (refuser les identifiants dupliqués), int size() et BankAccount findAccount(int id). Si aucun compte ne correspond, lever IllegalArgumentException(\"Compte introuvable\")."
+      ],
+      [
+        "Transfert",
+        "Implémenter void transfer(int from, int to, double amount). Rechercher les deux comptes avant de débiter la source et créditer la destination."
+      ]
+    ],
+    "formulas": [
+      "Solde après dépôt = solde + montant",
+      "Solde après retrait = solde − montant",
+      "Transfert : débit de la source, crédit du destinataire du même montant"
+    ],
+    "classes": [
+      [
+        "BankAccount",
+        [
+          "- id : int",
+          "- owner : String",
+          "- balance : double"
+        ],
+        [
+          "+ BankAccount(id : int, owner : String, balance : double)",
+          "+ getId() : int",
+          "+ getOwner() : String",
+          "+ getBalance() : double",
+          "+ deposit(amount : double) : void",
+          "+ withdraw(amount : double) : void"
+        ]
+      ],
+      [
+        "Bank",
+        [
+          "- accounts : ArrayList<BankAccount>"
+        ],
+        [
+          "+ addAccount(account : BankAccount) : void",
+          "+ size() : int",
+          "+ findAccount(id : int) : BankAccount",
+          "+ transfer(from : int, to : int, amount : double) : void"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Bank",
+        "BankAccount",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Interface Borrowable",
+        "Définir les méthodes void borrow() et void giveBack()."
+      ],
+      [
+        "Classe abstraite Document",
+        "Déclarer title : String et pages : int en private. Créer Document(String title, int pages), getTitle() et getPages()."
+      ],
+      [
+        "Classe Book",
+        "Étendre Document et implémenter Borrowable. Déclarer borrowed : boolean privé (false initialement). Créer Book(String title, int pages), boolean isBorrowed(), borrow() et giveBack(). Refuser un second emprunt avec IllegalStateException(\"Déjà emprunté\")."
+      ],
+      [
+        "Classe Magazine",
+        "Étendre Document et fournir Magazine(String title, int pages). Un magazine n’est pas empruntable dans ce sujet."
+      ],
+      [
+        "Classe Library",
+        "Déclarer une ArrayList<Document> privée. Implémenter void add(Document document), int count(), long countBooks() et long countBorrowed(). Compter seulement les livres pour les deux dernières méthodes ; countBorrowed() ne compte que les livres empruntés."
+      ]
+    ],
+    "formulas": [
+      "Nombre de documents = taille de la collection",
+      "Nombre de livres empruntés = nombre de Book dont isBorrowed() est vrai"
+    ],
+    "classes": [
+      [
+        "«interface» Borrowable",
+        [],
+        [
+          "+ borrow() : void",
+          "+ giveBack() : void"
+        ]
+      ],
+      [
+        "«abstract» Document",
+        [
+          "- title : String",
+          "- pages : int"
+        ],
+        [
+          "+ Document(title : String, pages : int)",
+          "+ getTitle() : String",
+          "+ getPages() : int"
+        ]
+      ],
+      [
+        "Book",
+        [
+          "- borrowed : boolean"
+        ],
+        [
+          "+ Book(title : String, pages : int)",
+          "+ isBorrowed() : boolean",
+          "+ borrow() : void",
+          "+ giveBack() : void"
+        ]
+      ],
+      [
+        "Magazine",
+        [],
+        [
+          "+ Magazine(title : String, pages : int)"
+        ]
+      ],
+      [
+        "Library",
+        [
+          "- documents : ArrayList<Document>"
+        ],
+        [
+          "+ add(document : Document) : void",
+          "+ count() : int",
+          "+ countBooks() : long",
+          "+ countBorrowed() : long"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Book",
+        "«abstract» Document",
+        "inherit"
+      ],
+      [
+        "Magazine",
+        "«abstract» Document",
+        "inherit"
+      ],
+      [
+        "Book",
+        "«interface» Borrowable",
+        "realize"
+      ],
+      [
+        "Library",
+        "«abstract» Document",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe Vehicle",
+        "Déclarer model : String et speed : int privés. Créer Vehicle(String model) avec speed initialisé à 0, getModel() et getSpeed()."
+      ],
+      [
+        "Accélération",
+        "Implémenter void accelerate(int amount). Refuser une valeur négative par IllegalArgumentException."
+      ],
+      [
+        "Freinage",
+        "Implémenter void brake(int amount). Refuser une valeur négative ; la vitesse ne doit jamais devenir inférieure à zéro."
+      ]
+    ],
+    "formulas": [
+      "Vitesse après accélération = vitesse + amount",
+      "Vitesse après freinage = max(0, vitesse − amount)"
+    ],
+    "classes": [
+      [
+        "Vehicle",
+        [
+          "- model : String",
+          "- speed : int"
+        ],
+        [
+          "+ Vehicle(model : String)",
+          "+ getModel() : String",
+          "+ getSpeed() : int",
+          "+ accelerate(amount : int) : void",
+          "+ brake(amount : int) : void"
+        ]
+      ]
+    ],
+    "rels": []
+  },
+  {
+    "parts": [
+      [
+        "Classe Item",
+        "Déclarer sku : String et quantity : int privés. Créer Item(String sku, int quantity), getSku() et getQuantity(). Refuser une quantité négative."
+      ],
+      [
+        "Classe Inventory",
+        "Déclarer une ArrayList<Item> privée, initialement vide. Créer int count() et void add(Item item) ; refuser une référence déjà présente (\"Doublon\")."
+      ],
+      [
+        "Recherche",
+        "Implémenter Item find(String sku). Comparer les références par leur contenu et lever IllegalArgumentException(\"Article introuvable\") si l’article est absent."
+      ]
+    ],
+    "formulas": [],
+    "classes": [
+      [
+        "Item",
+        [
+          "- sku : String",
+          "- quantity : int"
+        ],
+        [
+          "+ Item(sku : String, quantity : int)",
+          "+ getSku() : String",
+          "+ getQuantity() : int"
+        ]
+      ],
+      [
+        "Inventory",
+        [
+          "- items : ArrayList<Item>"
+        ],
+        [
+          "+ add(item : Item) : void",
+          "+ find(sku : String) : Item",
+          "+ count() : int"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Inventory",
+        "Item",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Interface Notifier",
+        "Déclarer String send(String message)."
+      ],
+      [
+        "Classes EmailNotifier et SmsNotifier",
+        "Implémenter Notifier dans les deux classes. send() renvoie respectivement \"Email : \" + message et \"SMS : \" + message."
+      ],
+      [
+        "Classe Dispatcher",
+        "Créer public static String[] sendAll(Notifier[] services, String message). Renvoyer un tableau de même taille contenant, dans l’ordre, le résultat de chaque send()."
+      ]
+    ],
+    "formulas": [],
+    "classes": [
+      [
+        "«interface» Notifier",
+        [],
+        [
+          "+ send(message : String) : String"
+        ]
+      ],
+      [
+        "EmailNotifier",
+        [],
+        [
+          "+ send(message : String) : String"
+        ]
+      ],
+      [
+        "SmsNotifier",
+        [],
+        [
+          "+ send(message : String) : String"
+        ]
+      ],
+      [
+        "Dispatcher",
+        [],
+        [
+          "+ sendAll(services : Notifier[], message : String) : String[] {static}"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "EmailNotifier",
+        "«interface» Notifier",
+        "realize"
+      ],
+      [
+        "SmsNotifier",
+        "«interface» Notifier",
+        "realize"
+      ],
+      [
+        "Dispatcher",
+        "«interface» Notifier",
+        "depend"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe Appointment",
+        "Déclarer start et end (int, private). Créer Appointment(int start, int end), getStart() et getEnd(). Refuser les horaires invalides."
+      ],
+      [
+        "Classe Schedule",
+        "Déclarer une ArrayList<Appointment> privée. Créer int size() et void add(Appointment a)."
+      ],
+      [
+        "Contrôle des conflits",
+        "Avant d’ajouter, vérifier le chevauchement avec chaque rendez-vous existant. En cas de conflit, lever IllegalStateException(\"Conflit\"). Les créneaux contigus sont autorisés."
+      ]
+    ],
+    "formulas": [
+      "Horaire valide : 0 ≤ start < end ≤ 24",
+      "Chevauchement : début A < fin B ET fin A > début B"
+    ],
+    "classes": [
+      [
+        "Appointment",
+        [
+          "- start : int",
+          "- end : int"
+        ],
+        [
+          "+ Appointment(start : int, end : int)",
+          "+ getStart() : int",
+          "+ getEnd() : int"
+        ]
+      ],
+      [
+        "Schedule",
+        [
+          "- slots : ArrayList<Appointment>"
+        ],
+        [
+          "+ add(a : Appointment) : void",
+          "+ size() : int"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Schedule",
+        "Appointment",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe OrderLine",
+        "Déclarer label : String, unitPrice : double, quantity : int privés. Créer le constructeur et double subtotal(). Refuser prix négatif ou quantité non positive."
+      ],
+      [
+        "Classe Order",
+        "Déclarer une ArrayList<OrderLine> privée. Implémenter void addLine(OrderLine line) et double total()."
+      ],
+      [
+        "Remise sur la commande",
+        "Implémenter double discountedTotal(int percent). Refuser un pourcentage hors de [0, 100] ; renvoyer le montant réduit sans modifier les lignes."
+      ]
+    ],
+    "formulas": [
+      "Sous-total = prix unitaire × quantité",
+      "Total = somme des sous-totaux",
+      "Total remisé = total × (1 − pourcentage / 100)"
+    ],
+    "classes": [
+      [
+        "OrderLine",
+        [
+          "- label : String",
+          "- unitPrice : double",
+          "- quantity : int"
+        ],
+        [
+          "+ OrderLine(label : String, unitPrice : double, quantity : int)",
+          "+ subtotal() : double"
+        ]
+      ],
+      [
+        "Order",
+        [
+          "- lines : ArrayList<OrderLine>"
+        ],
+        [
+          "+ addLine(line : OrderLine) : void",
+          "+ total() : double",
+          "+ discountedTotal(percent : int) : double"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Order",
+        "OrderLine",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe TemperatureSensor",
+        "Déclarer id : String et readings : ArrayList<Double> privés. Créer TemperatureSensor(String id)."
+      ],
+      [
+        "Enregistrement",
+        "Implémenter void addReading(double value). Refuser les valeurs non finies et celles hors de [-100, 200] par IllegalArgumentException."
+      ],
+      [
+        "Moyenne",
+        "Implémenter double average(). Si aucune mesure n’est présente, lever IllegalStateException(\"Aucune mesure\"). Sinon, calculer la moyenne."
+      ]
+    ],
+    "formulas": [
+      "Moyenne = somme des mesures / nombre de mesures"
+    ],
+    "classes": [
+      [
+        "TemperatureSensor",
+        [
+          "- id : String",
+          "- readings : ArrayList<Double>"
+        ],
+        [
+          "+ TemperatureSensor(id : String)",
+          "+ addReading(value : double) : void",
+          "+ average() : double"
+        ]
+      ]
+    ],
+    "rels": []
+  },
+  {
+    "parts": [
+      [
+        "Classe abstraite Person",
+        "Déclarer name : String privé, Person(String name), String getName() et la méthode abstraite String role()."
+      ],
+      [
+        "Classe Student",
+        "Étendre Person, ajouter year : int privé, Student(String name, int year) et redéfinir role() pour renvoyer \"Étudiant\"."
+      ],
+      [
+        "Classe Professor",
+        "Étendre Person, ajouter subject : String privé, Professor(String name, String subject) et redéfinir role() pour renvoyer \"Professeur\"."
+      ],
+      [
+        "Classe Directory",
+        "Déclarer une ArrayList<Person> privée. Créer void add(Person person) et long students() pour compter les Student."
+      ]
+    ],
+    "formulas": [],
+    "classes": [
+      [
+        "«abstract» Person",
+        [
+          "- name : String"
+        ],
+        [
+          "+ Person(name : String)",
+          "+ getName() : String",
+          "+ role() : String {abstract}"
+        ]
+      ],
+      [
+        "Student",
+        [
+          "- year : int"
+        ],
+        [
+          "+ Student(name : String, year : int)",
+          "+ role() : String"
+        ]
+      ],
+      [
+        "Professor",
+        [
+          "- subject : String"
+        ],
+        [
+          "+ Professor(name : String, subject : String)",
+          "+ role() : String"
+        ]
+      ],
+      [
+        "Directory",
+        [
+          "- people : ArrayList<Person>"
+        ],
+        [
+          "+ add(person : Person) : void",
+          "+ students() : long"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Student",
+        "«abstract» Person",
+        "inherit"
+      ],
+      [
+        "Professor",
+        "«abstract» Person",
+        "inherit"
+      ],
+      [
+        "Directory",
+        "«abstract» Person",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Interface Feedable",
+        "Déclarer void feed()."
+      ],
+      [
+        "Classe abstraite Animal",
+        "Déclarer name : String privé, Animal(String name), getName() et abstract String sound()."
+      ],
+      [
+        "Classes Lion et Parrot",
+        "Étendre Animal et implémenter Feedable. Créer les constructeurs correspondants. sound() renvoie \"Roar\" pour Lion et \"Squawk\" pour Parrot. Fournir feed() ; aucun effet particulier n’est imposé."
+      ],
+      [
+        "Classe Zoo",
+        "Déclarer une ArrayList<Animal> privée. Créer void add(Animal animal) et String allSounds() qui concatène les cris dans l’ordre d’ajout, séparés par une virgule et une espace."
+      ]
+    ],
+    "formulas": [],
+    "classes": [
+      [
+        "«interface» Feedable",
+        [],
+        [
+          "+ feed() : void"
+        ]
+      ],
+      [
+        "«abstract» Animal",
+        [
+          "- name : String"
+        ],
+        [
+          "+ Animal(name : String)",
+          "+ getName() : String",
+          "+ sound() : String {abstract}"
+        ]
+      ],
+      [
+        "Lion",
+        [],
+        [
+          "+ Lion(name : String)",
+          "+ sound() : String",
+          "+ feed() : void"
+        ]
+      ],
+      [
+        "Parrot",
+        [],
+        [
+          "+ Parrot(name : String)",
+          "+ sound() : String",
+          "+ feed() : void"
+        ]
+      ],
+      [
+        "Zoo",
+        [
+          "- animals : ArrayList<Animal>"
+        ],
+        [
+          "+ add(animal : Animal) : void",
+          "+ allSounds() : String"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Lion",
+        "«abstract» Animal",
+        "inherit"
+      ],
+      [
+        "Parrot",
+        "«abstract» Animal",
+        "inherit"
+      ],
+      [
+        "Lion",
+        "«interface» Feedable",
+        "realize"
+      ],
+      [
+        "Parrot",
+        "«interface» Feedable",
+        "realize"
+      ],
+      [
+        "Zoo",
+        "«abstract» Animal",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe Room",
+        "Déclarer number : int et booked : boolean privés. Créer Room(int number), getNumber(), isBooked(), void book() et void cancel(). Une chambre est disponible au départ."
+      ],
+      [
+        "Gestion de l’état",
+        "book() marque la chambre réservée ; si elle l’est déjà, lever IllegalStateException(\"Déjà réservée\"). cancel() la rend disponible."
+      ],
+      [
+        "Classe Hotel",
+        "Déclarer une ArrayList<Room> privée. Implémenter void add(Room room), Room find(int number), void book(int number) et void cancel(int number). Refuser un numéro absent (\"Introuvable\")."
+      ]
+    ],
+    "formulas": [],
+    "classes": [
+      [
+        "Room",
+        [
+          "- number : int",
+          "- booked : boolean"
+        ],
+        [
+          "+ Room(number : int)",
+          "+ getNumber() : int",
+          "+ isBooked() : boolean",
+          "+ book() : void",
+          "+ cancel() : void"
+        ]
+      ],
+      [
+        "Hotel",
+        [
+          "- rooms : ArrayList<Room>"
+        ],
+        [
+          "+ add(room : Room) : void",
+          "+ find(number : int) : Room",
+          "+ book(number : int) : void",
+          "+ cancel(number : int) : void"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "Hotel",
+        "Room",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  },
+  {
+    "parts": [
+      [
+        "Classe Task",
+        "Déclarer title : String, priority : int et done : boolean privés. Créer Task(String title, int priority), getTitle(), getPriority(), isDone() et void complete(). La priorité doit être entre 1 et 5 ; la tâche est initialement non terminée."
+      ],
+      [
+        "Classe ProjectBoard",
+        "Déclarer une ArrayList<Task> privée. Créer void add(Task task) et long completedCount()."
+      ],
+      [
+        "Choix de la prochaine tâche",
+        "Implémenter Task next() : renvoyer la tâche non terminée ayant la priorité la plus élevée. À priorité égale, conserver la première rencontrée. Si aucune tâche n’est disponible, lever IllegalStateException(\"Aucune tâche disponible\")."
+      ]
+    ],
+    "formulas": [
+      "Priorité maximale = max des priorités des tâches non terminées",
+      "Nombre de tâches terminées = nombre de tâches dont isDone() est vrai"
+    ],
+    "classes": [
+      [
+        "Task",
+        [
+          "- title : String",
+          "- priority : int",
+          "- done : boolean"
+        ],
+        [
+          "+ Task(title : String, priority : int)",
+          "+ getTitle() : String",
+          "+ getPriority() : int",
+          "+ isDone() : boolean",
+          "+ complete() : void"
+        ]
+      ],
+      [
+        "ProjectBoard",
+        [
+          "- tasks : ArrayList<Task>"
+        ],
+        [
+          "+ add(task : Task) : void",
+          "+ completedCount() : long",
+          "+ next() : Task"
+        ]
+      ]
+    ],
+    "rels": [
+      [
+        "ProjectBoard",
+        "Task",
+        "assoc",
+        "0..*"
+      ]
+    ]
+  }
+];
+exercises.forEach((e,i)=>Object.assign(e,exerciseSpecs[i]));
 window.JavaPOOData={exercises:exercises,lessons:lessons,quiz:quiz};
 })();
